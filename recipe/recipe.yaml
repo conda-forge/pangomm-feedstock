@@ -31,6 +31,10 @@ outputs:
         - pango
         - glibmm-2.4
         - glib
+        # zlib.pc and expat.pc, which cairo's, fontconfig's and gio's
+        # pkg-config modules require
+        - zlib
+        - expat
       run_exports:
         - ${{ pin_subpackage("pangomm-" ~ abi_version, lower_bound="x.x.x", upper_bound="x") }}
       run_constraints:
