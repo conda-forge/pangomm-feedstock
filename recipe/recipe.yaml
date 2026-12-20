@@ -1,0 +1,85 @@
+context:
+  version: "2.46.5"
+  abi_version: "1.4"
+
+recipe:
+  name: pangomm
+  version: ${{ version }}
+
+source:
+  url: https://download.gnome.org/sources/pangomm/${{ (version | split("."))[:2] | join(".") }}/pangomm-${{ version }}.tar.xz
+  sha256: 38ca0b050b065de4e3da0c182df657437757063bbf0c4b6c9567ddba019b1d68
+
+build:
+  number: 0
+
+outputs:
+  - package:
+      name: pangomm-${{ abi_version }}
+    build:
+      script:
+        file: build
+    requirements:
+      build:
+        - ${{ compiler('cxx') }}
+        - ${{ stdlib('c') }}
+        - pkgconf
+        - meson
+        - ninja
+      host:
+        - cairomm-1.0
+        - pango
+        - glibmm-2.4
+        - glib
+      run_exports:
+        - ${{ pin_subpackage("pangomm-" ~ abi_version, lower_bound="x.x.x", upper_bound="x") }}
+      run_constraints:
+        - pangomm ==${{ version }}
+    tests:
+      - package_contents:
+          lib:
+            - if: unix
+              then:
+                - pangomm-${{ abi_version }}
+          include:
+            - pangomm-1.4/pangomm.h
+          files:
+            - if: win
+              then:
+                - Library/bin/pangomm-vc14*-${{ abi_version }}-1.dll
+      - requirements:
+          run:
+            - pkgconf
+            # .pc files the pkg-config modules it requires name
+            - zlib
+            - expat
+        script:
+          - pkg-config --cflags --libs pangomm-${{ abi_version }}
+          - pkg-config --exact-version ${{ version }} pangomm-${{ abi_version }}
+
+  - package:
+      name: pangomm
+    requirements:
+      run:
+        - ${{ pin_subpackage("pangomm-" ~ abi_version, exact=True) }}
+    tests:
+      - requirements:
+          run:
+            - pkgconf
+            - zlib
+            - expat
+        script:
+          - pkg-config --exact-version ${{ version }} pangomm-${{ abi_version }}
+
+about:
+  homepage: https://www.gtkmm.org
+  license: LGPL-2.1-or-later
+  license_file: COPYING
+  summary: C++ bindings for pango
+  repository: https://gitlab.gnome.org/GNOME/pangomm
+
+extra:
+  recipe-maintainers:
+    - isuruf
+    - tschoonj
+    - wolfv
