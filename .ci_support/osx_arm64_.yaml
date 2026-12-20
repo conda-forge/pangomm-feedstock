@@ -1,4 +1,8 @@
-MACOSX_DEPLOYMENT_TARGET:
+MACOSX_SDK_VERSION:
+- '11.0'
+c_stdlib:
+- macosx_deployment_target
+c_stdlib_version:
 - '11.0'
 channel_sources:
 - conda-forge
@@ -7,10 +11,12 @@ channel_targets:
 cxx_compiler:
 - clangxx
 cxx_compiler_version:
-- '14'
+- '22'
 glib:
 - '2'
 macos_machine:
 - arm64-apple-darwin20.0.0
+pango:
+- '1'
 target_platform:
 - osx-arm64
