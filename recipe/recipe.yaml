@@ -57,6 +57,7 @@ outputs:
             # .pc files the pkg-config modules it requires name
             - zlib
             - expat
+            - pango
         script:
           - pkg-config --cflags --libs pangomm-${{ abi_version }}
           - pkg-config --exact-version ${{ version }} pangomm-${{ abi_version }}
@@ -72,6 +73,7 @@ outputs:
             - pkgconf
             - zlib
             - expat
+            - pango
         script:
           - pkg-config --exact-version ${{ version }} pangomm-${{ abi_version }}
 
