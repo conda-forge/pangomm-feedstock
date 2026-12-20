@@ -35,6 +35,10 @@ outputs:
         # pkg-config modules require
         - zlib
         - expat
+        - if: linux
+          then:
+            # xproto.pc and friends, which cairo's X11 pkg-config modules require
+            - xorg-xorgproto
       run_exports:
         - ${{ pin_subpackage("pangomm-" ~ abi_version, lower_bound="x.x.x", upper_bound="x") }}
       run_constraints:
@@ -58,6 +62,9 @@ outputs:
             - zlib
             - expat
             - pango
+            - if: linux
+              then:
+                - xorg-xorgproto
         script:
           - pkg-config --cflags --libs pangomm-${{ abi_version }}
           - pkg-config --exact-version ${{ version }} pangomm-${{ abi_version }}
@@ -74,6 +81,9 @@ outputs:
             - zlib
             - expat
             - pango
+            - if: linux
+              then:
+                - xorg-xorgproto
         script:
           - pkg-config --exact-version ${{ version }} pangomm-${{ abi_version }}
 
